@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC Study Planner - Working Professional (2 Hours/Day)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        header h1 { color: #667eea; font-size: 2.5em; margin-bottom: 10px; }
+        header p { color: #666; font-size: 1.1em; }
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        nav ul li a {
+            text-decoration: none;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: #f8f9ff;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        nav ul li a:hover { background: #667eea; color: white; transform: translateY(-2px); }
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .section h2 { color: #667eea; font-size: 2em; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        .section h3 { color: #764ba2; font-size: 1.5em; margin: 25px 0 15px 0; }
+        .current-topic-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .current-topic-box h3 { color: #2e7d32; margin-bottom: 15px; }
+        .topic-details { background: white; padding: 20px; border-radius: 10px; margin: 15px 0; }
+        .book-reference {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ff9800;
+        }
+        .book-reference strong { color: #e65100; }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .action-buttons { display: flex; gap: 10px; margin: 20px 0; }
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #764ba2; transform: translateY(-2px); }
+        .btn-success { background: #4caf50; color: white; }
+        .btn-success:hover { background: #45a049; transform: translateY(-2px); }
+        .btn-warning { background: #ff9800; color: white; }
+        .btn-warning:hover { background: #f57c00; transform: translateY(-2px); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #2196f3;
+        }
+        .stat-box h4 { color: #1565c0; font-size: 2.5em; margin-bottom: 5px; }
+        .stat-box p { color: #555; font-weight: 600; }
+        .question-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .question-card h4 { color: #667eea; margin-bottom: 10px; }
+        .question-text { font-size: 16px; margin: 10px 0; color: #333; }
+        .answer-box {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f4ff 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+        .answer-box strong { color: #667eea; }
+        .subject-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+        .subject-tab {
+            padding: 10px 20px;
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .subject-tab:hover, .subject-tab.active { background: #667eea; color: white; }
+        .tab-content { display: none; background: white; padding: 20px; border-radius: 10px; margin-top: 15px; }
+        .tab-content.active { display: block; }
+        .year-selector { margin: 20px 0; }
+        .year-selector select {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+        .topic-list { max-height: 400px; overflow-y: auto; }
+        .topic-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .topic-item:hover { background: #f8f9ff; transform: translateX(5px); }
+        .topic-item.completed { border-left-color: #4caf50; opacity: 0.7; }
+        .topic-item.completed::after { content: ' ✓'; color: #4caf50; font-weight: bold; }
+        .resource-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid #ffc107;
+        }
+        .resource-card h4 { color: #856404; margin-bottom: 10px; }
+        .resource-card ul { margin-left: 20px; }
+        .resource-card li { margin: 8px 0; color: #555; }
+        .tips-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid #ff9800;
+        }
+        .tips-box h4 { color: #e65100; margin-bottom: 10px; }
+        .completed { text-decoration: line-through; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 UPSC Study Planner - Working Professional</h1>
+            <p>2 Hours/Day Study Plan | Complete Previous Year Questions | End-to-End Topic Flow</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#daily-plan">📅 Today's Plan</a></li>
+                <li><a href="#progress">📊 Progress</a></li>
+                <li><a href="#prelims-pyq">📝 Prelims PYQ</a></li>
+                <li><a href="#mains-pyq">✍️ Mains PYQ</a></li>
+                <li><a href="#resources">📚 Resources</a></li>
+                <li><a href="#strategy">📋 Strategy</a></li>
+            </ul>
+        </nav>
+
+        <!-- TODAY'S PLAN SECTION -->
+        <section id="daily-plan" class="section">
+            <h2>📅 Today's Study Plan (2 Hours)</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h4 id="total-topics">0</h4>
+                    <p>Topics Completed</p>
+                </div>
+                <div class="stat-box">
+                    <h4 id="total-hours">0</h4>
+                    <p>Hours Studied</p>
+                </div>
+                <div class="stat-box">
+                    <h4 id="current-subject">-</h4>
+                    <p>Current Subject</p>
+                </div>
+                <div class="stat-box">
+                    <h4 id="overall-progress">0%</h4>
+                    <p>Overall Progress</p>
+                </div>
+            </div>
+
+            <div class="current-topic-box">
+                <h3>🎯 Current Topic to Study</h3>
+                <div id="current-topic-display">
+                    <div class="topic-details">
+                        <h4 id="topic-title">Loading your study plan...</h4>
+                        <p id="topic-description">Please wait while we prepare your personalized study schedule.</p>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-success" onclick="markTopicComplete()">✓ Mark Complete & Next</button>
+                    <button class="btn btn-warning" onclick="skipTopic()">Skip Topic</button>
+                    <button class="btn btn-primary" onclick="showAllTopics()">View All Topics</button>
+                </div>
+            </div>
+
+            <div id="all-topics-container" style="display: none;">
+                <h3>📋 All Topics in Study Plan</h3>
+                <div class="subject-tabs">
+                    <div class="subject-tab active" onclick="showSubjectTopics('history')">History</div>
+                    <div class="subject-tab" onclick="showSubjectTopics('geography')">Geography</div>
+                    <div class="subject-tab" onclick="showSubjectTopics('polity')">Polity</div>
+                    <div class="subject-tab" onclick="showSubjectTopics('economy')">Economy</div>
+                    <div class="subject-tab" onclick="showSubjectTopics('environment')">Environment</div>
+                    <div class="subject-tab" onclick="showSubjectTopics('ethics')">Ethics</div>
+                    <div class="subject-tab" onclick="showSubjectTopics('pubad')">Public Admin</div>
+                </div>
+                <div id="topics-list" class="topic-list"></div>
+            </div>
+        </section>
+
+        <!-- PROGRESS SECTION -->
+        <section id="progress" class="section">
+            <h2>📊 Your Progress</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="main-progress" style="width: 0%">0%</div>
+            </div>
+            <h3>Subject-wise Progress</h3>
+            <div id="subject-progress"></div>
+        </section>
+
+        <!-- PRELIMS PYQ SECTION -->
+        <section id="prelims-pyq" class="section">
+            <h2>📝 Prelims Previous Year Questions (2009-2024)</h2>
+            
+            <div class="year-selector">
+                <select id="prelims-year" onchange="loadPrelimsQuestions()">
+                    <option value="">Select Year</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="2014">2014</option>
+                    <option value="2013">2013</option>
+                    <option value="2012">2012</option>
+                    <option value="2011">2011</option>
+                    <option value="2010">2010</option>
+                    <option value="2009">2009</option>
+                </select>
+            </div>
+
+            <div class="subject-tabs">
+                <div class="subject-tab active" onclick="showPrelimsSubject('history')">History</div>
+                <div class="subject-tab" onclick="showPrelimsSubject('geography')">Geography</div>
+                <div class="subject-tab" onclick="showPrelimsSubject('polity')">Polity</div>
+                <div class="subject-tab" onclick="showPrelimsSubject('economy')">Economy</div>
+                <div class="subject-tab" onclick="showPrelimsSubject('environment')">Environment</div>
+                <div class="subject-tab" onclick="showPrelimsSubject('science')">Science</div>
+                <div class="subject-tab" onclick="showPrelimsSubject('csat')">CSAT</div>
+            </div>
+
+            <div id="prelims-questions-container"></div>
+        </section>
+
+        <!-- MAINS PYQ SECTION -->
+        <section id="mains-pyq" class="section">
+            <h2>✍️ Mains Previous Year Questions (2009-2024)</h2>
+            
+            <div class="year-selector">
+                <select id="mains-year" onchange="loadMainsQuestions()">
+                    <option value="">Select Year</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="2014">2014</option>
+                    <option value="2013">2013</option>
+                    <option value="2012">2012</option>
+                    <option value="2011">2011</option>
+                    <option value="2010">2010</option>
+                    <option value="2009">2009</option>
+                </select>
+            </div>
+
+            <div class="subject-tabs">
+                <div class="subject-tab active" onclick="showMainsPaper('gs1')">GS Paper 1</div>
+                <div class="subject-tab" onclick="showMainsPaper('gs2')">GS Paper 2</div>
+                <div class="subject-tab" onclick="showMainsPaper('gs3')">GS Paper 3</div>
+                <div class="subject-tab" onclick="showMainsPaper('gs4')">GS Paper 4</div>
+                <div class="subject-tab" onclick="showMainsPaper('essay')">Essay</div>
+                <div class="subject-tab" onclick="showMainsPaper('pubad1')">Pub Admin Paper 1</div>
+                <div class="subject-tab" onclick="showMainsPaper('pubad2')">Pub Admin Paper 2</div>
+            </div>
+
+            <div id="mains-questions-container"></div>
+        </section>
+
+        <!-- RESOURCES SECTION -->
+        <section id="resources" class="section">
+            <h2>📚 Complete Study Resources</h2>
+
+            <div class="subject-tabs">
+                <div class="subject-tab active" onclick="showResource('history')">History</div>
+                <div class="subject-tab" onclick="showResource('geography')">Geography</div>
+                <div class="subject-tab" onclick="showResource('polity')">Polity</div>
+                <div class="subject-tab" onclick="showResource('economy')">Economy</div>
+                <div class="subject-tab" onclick="showResource('environment')">Environment</div>
+                <div class="subject-tab" onclick="showResource('ethics')">Ethics</div>
+                <div class="subject-tab" onclick="showResource('pubad')">Public Admin</div>
+            </div>
+
+            <div id="resources-container"></div>
+        </section>
+
+        <!-- STRATEGY SECTION -->
+        <section id="strategy" class="section">
+            <h2>📋 Complete Preparation Strategy (Working Professional - 2 Hours/Day)</h2>
+            
+            <div class="tips-box">
+                <h4>💡 Working Professional Strategy</h4>
+                <ul>
+                    <li><strong>Consistency is Key:</strong> Study 2 hours daily without fail</li>
+                    <li><strong>Early Morning:</strong> Best time is 5-7 AM or 9-11 PM</li>
+                    <li><strong>Weekend Power:</strong> Use weekends for 6-8 hours deep study</li>
+                    <li><strong>Quality Focus:</strong> 1 topic thoroughly > 5 topics superficially</li>
+                    <li><strong>Revision Cycle:</strong> Revise every topic 3 times before moving on</li>
+                    <li><strong>Current Affairs:</strong> 30 mins daily (The Hindu + PIB)</li>
+                    <li><strong>Answer Writing:</strong> 1 answer daily (weekends: 3-5 answers)</li>
+                    <li><strong>Mock Tests:</strong> 1 sectional test weekly, 1 full test monthly</li>
+                </ul>
+            </div>
+
+            <h3>📅 18-Month Study Plan</h3>
+            
+            <div class="resource-card">
+                <h4>🏗️ Phase 1: Foundation (Months 1-4)</h4>
+                <p><strong>Focus:</strong> NCERTs + Basic Concepts</p>
+                <p><strong>Daily:</strong> 1 NCERT chapter + Current Affairs</p>
+                <p><strong>Weekend:</strong> 2 chapters + Answer writing</p>
+            </div>
+
+            <div class="resource-card">
+                <h4>📚 Phase 2: Core Study (Months 5-10)</h4>
+                <p><strong>Focus:</strong> Standard books + Note making</p>
+                <p><strong>Daily:</strong> 1 topic from standard book + PYQ practice</p>
+                <p><strong>Weekend:</strong> Revision + Mock tests</p>
+            </div>
+
+            <div class="resource-card">
+                <h4>🔄 Phase 3: Revision (Months 11-14)</h4>
+                <p><strong>Focus:</strong> Complete revision + Interlinking</p>
+                <p><strong>Daily:</strong> Revise 2 topics + Answer writing</p>
+                <p><strong>Weekend:</strong> Full-length mock tests</p>
+            </div>
+
+            <div class="resource-card">
+                <h4>🎯 Phase 4: Final Prep (Months 15-18)</h4>
+                <p><strong>Focus:</strong> Mock tests + Current Affairs</p>
+                <p><strong>Daily:</strong> 1 mock test + Analysis</p>
+                <p><strong>Weekend:</strong> 2 full tests + Essay practice</p>
+            </div>
+
+            <div class="tips-box">
+                <h4>⚠️ Common Mistakes to Avoid</h4>
+                <ul>
+                    <li>Skipping days due to work pressure</li>
+                    <li>Starting multiple books for same subject</li>
+                    <li>Not making notes while studying</li>
+                    <li>Postponing answer writing</li>
+                    <li>Ignoring revision completely</li>
+                    <li>Not analyzing mock tests properly</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Study Plan Data - Complete Syllabus with Topics and Books
+        const studyPlan = {
+            history: [
+                { id: 'h1', topic: 'Indus Valley Civilization', book: 'NCERT Class 11 (Old) - R.S. Sharma', chapters: 'Chapter 1-2', description: 'Features, decline, theories' },
+                { id: 'h2', topic: 'Vedic Age', book: 'NCERT Class 11 (Old) - R.S. Sharma', chapters: 'Chapter 3-4', description: 'Early & Later Vedic period' },
+                { id: 'h3', topic: 'Mahajanapadas', book: 'NCERT Class 11 (Old) - R.S. Sharma', chapters: 'Chapter 5', description: '16 Mahajanapadas & rise of Magadha' },
+                { id: 'h4', topic: 'Mauryan Empire', book: 'NCERT Class 11 (Old) - R.S. Sharma', chapters: 'Chapter 6-7', description: 'Administration, Ashoka, decline' },
+                { id: 'h5', topic: 'Gupta Age', book: 'NCERT Class 11 (Old) - R.S. Sharma', chapters: 'Chapter 8', description: 'Golden period, achievements' },
+                { id: 'h6', topic: 'Post-Gupta Period', book: 'NCERT Class 11 (Old) - R.S. Sharma', chapters: 'Chapter 9', description: 'Regional kingdoms' },
+                { id: 'h7', topic: 'Delhi Sultanate', book: 'NCERT Class 11 (Old) - Satish Chandra', chapters: 'Chapter 1-3', description: 'Slave, Khalji, Tughlaq dynasties' },
+                { id: 'h8', topic: 'Mughal Empire', book: 'NCERT Class 11 (Old) - Satish Chandra', chapters: 'Chapter 4-6', description: 'Babur to Aurangzeb' },
+                { id: 'h9', topic: 'Bhakti Movement', book: 'NCERT Class 7 & 12', chapters: 'Relevant chapters', description: 'Sufism, Bhakti saints' },
+                { id: 'h10', topic: 'Advent of Europeans', book: 'NCERT Class 12 - Bipan Chandra', chapters: 'Chapter 1', description: 'Trade to colonialism' },
+                { id: 'h11', topic: '1857 Revolt', book: 'NCERT Class 12 - Bipan Chandra', chapters: 'Chapter 2', description: 'Causes, course, consequences' },
+                { id: 'h12', topic: 'Social Reform Movements', book: 'NCERT Class 12 - Bipan Chandra', chapters: 'Chapter 3', description: 'Raja Ram Mohan Roy, others' },
+                { id: 'h13', topic: 'Indian National Movement', book: 'NCERT Class 12 - Bipan Chandra', chapters: 'Chapter 4-12', description: '1885-1947 complete' },
+                { id: 'h14', topic: 'Gandhian Era', book: 'NCERT Class 12 - Bipan Chandra', chapters: 'Chapter 8-10', description: 'Non-cooperation, Civil Disobedience, Quit India' },
+                { id: 'h15', topic: 'Partition & Independence', book: 'NCERT Class 12 - Bipan Chandra', chapters: 'Chapter 13-14', description: 'Mountbatten Plan, Integration' },
+                { id: 'h16', topic: 'Art & Culture', book: 'Nitin Singhania', chapters: 'Complete book', description: 'Architecture, dance, music, painting' },
+                { id: 'h17', topic: 'World History', book: 'NCERT Class 10 + Arjun Dev', chapters: 'Relevant chapters', description: 'Industrial Revolution, World Wars' }
+            ],
+            geography: [
+                { id: 'g1', topic: 'Geomorphology', book: 'NCERT Class 11 - Physical Geography', chapters: 'Chapter 1-5', description: 'Earth, interior, landforms' },
+                { id: 'g2', topic: 'Climatology', book: 'NCERT Class 11 - Physical Geography', chapters: 'Chapter 6-9', description: 'Atmosphere, climate types' },
+                { id: 'g3', topic: 'Oceanography', book: 'NCERT Class 11 - Physical Geography', chapters: 'Chapter 10-13', description: 'Ocean currents, tides' },
+                { id: 'g4', topic: 'Biogeography', book: 'NCERT Class 11 - Physical Geography', chapters: 'Chapter 14-15', description: 'Ecosystems, biodiversity' },
+                { id: 'g5', topic: 'Human Geography', book: 'NCERT Class 12 - Human Geography', chapters: 'Complete book', description: 'Population, settlements, migration' },
+                { id: 'g6', topic: 'Indian Physical Geography', book: 'NCERT Class 11 - India Physical Environment', chapters: 'Complete book', description: 'Structure, physiography, climate' },
+                { id: 'g7', topic: 'Indian Rivers', book: 'NCERT Class 11 - India Physical Environment', chapters: 'Chapter 3', description: 'Himalayan, Peninsular rivers' },
+                { id: 'g8', topic: 'Indian Climate', book: 'NCERT Class 11 - India Physical Environment', chapters: 'Chapter 4', description: 'Monsoon, seasons' },
+                { id: 'g9', topic: 'Indian Soils', book: 'NCERT Class 11 - India Physical Environment', chapters: 'Chapter 5', description: 'Soil types, distribution' },
+                { id: 'g10', topic: 'Natural Vegetation', book: 'NCERT Class 11 - India Physical Environment', chapters: 'Chapter 6', description: 'Forests, wildlife' },
+                { id: 'g11', topic: 'Maps & Location', book: 'Oxford Student Atlas', chapters: 'Practice daily', description: 'Map marking practice' },
+                { id: 'g12', topic: 'Geophysical Phenomena', book: 'NCERT Class 11', chapters: 'Relevant chapters', description: 'Earthquakes, volcanoes, cyclones' }
+            ],
+            polity: [
+                { id: 'p1', topic: 'Historical Background', book: 'M. Laxmikanth', chapters: 'Chapter 1', description: 'Regulating Act to Independence' },
+                { id: 'p2', topic: 'Making of Constitution', book: 'M. Laxmikanth', chapters: 'Chapter 2-4', description: 'Sources, features, Preamble' },
+                { id: 'p3', topic: 'Union & Territory', book: 'M. Laxmikanth', chapters: 'Chapter 5', description: 'Articles 1-4' },
+                { id: 'p4', topic: 'Citizenship', book: 'M. Laxmikanth', chapters: 'Chapter 6', description: 'Articles 5-11' },
+                { id: 'p5', topic: 'Fundamental Rights', book: 'M. Laxmikanth', chapters: 'Chapter 7', description: 'Articles 12-35' },
+                { id: 'p6', topic: 'Directive Principles', book: 'M. Laxmikanth', chapters: 'Chapter 8', description: 'Articles 36-51' },
+                { id: 'p7', topic: 'Fundamental Duties', book: 'M. Laxmikanth', chapters: 'Chapter 9', description: 'Article 51A' },
+                { id: 'p8', topic: 'Amendment', book: 'M. Laxmikanth', chapters: 'Chapter 10', description: 'Article 368' },
+                { id: 'p9', topic: 'Basic Structure', book: 'M. Laxmikanth', chapters: 'Chapter 11', description: 'Kesavananda Bharati case' },
+                { id: 'p10', topic: 'President', book: 'M. Laxmikanth', chapters: 'Chapter 16-17', description: 'Election, powers, position' },
+                { id: 'p11', topic: 'Vice President', book: 'M. Laxmikanth', chapters: 'Chapter 18', description: 'Election, functions' },
+                { id: 'p12', topic: 'Prime Minister', book: 'M. Laxmikanth', chapters: 'Chapter 19', description: 'Role, powers, council' },
+                { id: 'p13', topic: 'Parliament', book: 'M. Laxmikanth', chapters: 'Chapter 20-22', description: 'Lok Sabha, Rajya Sabha, functions' },
+                { id: 'p14', topic: 'Governor', book: 'M. Laxmikanth', chapters: 'Chapter 23', description: 'Appointment, powers' },
+                { id: 'p15', topic: 'Chief Minister', book: 'M. Laxmikanth', chapters: 'Chapter 24', description: 'Role, powers' },
+                { id: 'p16', topic: 'State Legislature', book: 'M. Laxmikanth', chapters: 'Chapter 25-27', description: 'Unicameral, Bicameral' },
+                { id: 'p17', topic: 'Judiciary', book: 'M. Laxmikanth', chapters: 'Chapter 28-32', description: 'SC, HCs, Subordinate courts' },
+                { id: 'p18', topic: 'Federalism', book: 'M. Laxmikanth', chapters: 'Chapter 33-34', description: 'Centre-State relations' },
+                { id: 'p19', topic: 'Emergency Provisions', book: 'M. Laxmikanth', chapters: 'Chapter 35', description: 'National, State, Financial emergency' },
+                { id: 'p20', topic: 'Constitutional Bodies', book: 'M. Laxmikanth', chapters: 'Chapter 36-42', description: 'UPSC, EC, FC, CAG, etc.' },
+                { id: 'p21', topic: 'Non-Constitutional Bodies', book: 'M. Laxmikanth', chapters: 'Chapter 43-46', description: 'NHRC, CVC, CIC, Lokpal' },
+                { id: 'p22', topic: 'Political Parties', book: 'M. Laxmikanth', chapters: 'Chapter 47', description: 'National, State parties' },
+                { id: 'p23', topic: 'Pressure Groups', book: 'M. Laxmikanth', chapters: 'Chapter 48', description: 'Types, role' },
+                { id: 'p24', topic: 'Governance', book: 'M. Laxmikanth + ARC Reports', chapters: 'Relevant chapters', description: 'Good governance, e-governance' }
+            ],
+            economy: [
+                { id: 'e1', topic: 'Basic Concepts', book: 'NCERT Class 11 - Indian Economic Development', chapters: 'Chapter 1-3', description: 'Development, sectors, poverty' },
+                { id: 'e2', topic: 'National Income', book: 'Ramesh Singh', chapters: 'Chapter 3', description: 'GDP, GNP, NNP, methods' },
+                { id: 'e3', topic: 'Inflation', book: 'Ramesh Singh', chapters: 'Chapter 5', description: 'Types, measures, control' },
+                { id: 'e4', topic: 'Money & Banking', book: 'Ramesh Singh', chapters: 'Chapter 6', description: 'RBI functions, monetary policy' },
+                { id: 'e5', topic: 'Public Finance', book: 'Ramesh Singh', chapters: 'Chapter 7', description: 'Fiscal policy, budget, deficits' },
+                { id: 'e6', topic: 'External Sector', book: 'Ramesh Singh', chapters: 'Chapter 8', description: 'BoP, trade, exchange rate' },
+                { id: 'e7', topic: 'Economic Reforms', book: 'Ramesh Singh', chapters: 'Chapter 9', description: 'LPG, liberalization' },
+                { id: 'e8', topic: 'Growth & Development', book: 'Ramesh Singh', chapters: 'Chapter 10', description: 'Growth models, inclusive growth' },
+                { id: 'e9', topic: 'Agriculture', book: 'Ramesh Singh + Economic Survey', chapters: 'Chapter 11', description: 'Issues, reforms, schemes' },
+                { id: 'e10', topic: 'Industry', book: 'Ramesh Singh + Economic Survey', chapters: 'Chapter 12', description: 'MSME, Make in India' },
+                { id: 'e11', topic: 'Services Sector', book: 'Ramesh Singh + Economic Survey', chapters: 'Chapter 13', description: 'IT, tourism, financial' },
+                { id: 'e12', topic: 'Infrastructure', book: 'Ramesh Singh + Economic Survey', chapters: 'Chapter 14', description: 'Energy, transport, communication' },
+                { id: 'e13', topic: 'Sustainable Development', book: 'Ramesh Singh + Economic Survey', chapters: 'Chapter 15', description: 'SDGs, climate change' },
+                { id: 'e14', topic: 'Taxation', book: 'Ramesh Singh + Budget', chapters: 'Relevant chapters', description: 'Direct, indirect taxes, GST' },
+                { id: 'e15', topic: 'Financial Markets', book: 'Ramesh Singh', chapters: 'Chapter 16', description: 'SEBI, stock markets' }
+            ],
+            environment: [
+                { id: 'env1', topic: 'Basic Ecology', book: 'NCERT Class 12 Biology', chapters: 'Chapter 13-15', description: 'Ecosystem, biodiversity' },
+                { id: 'env2', topic: 'Environmental Pollution', book: 'NCERT Class 12 Biology', chapters: 'Chapter 16', description: 'Air, water, soil pollution' },
+                { id: 'env3', topic: 'Climate Change', book: 'Shankar IAS + IPCC Reports', chapters: 'Relevant chapters', description: 'Global warming, protocols' },
+                { id: 'env4', topic: 'Biodiversity', book: 'Shankar IAS', chapters: 'Chapter 2-4', description: 'Types, conservation, hotspots' },
+                { id: 'env5', topic: 'Protected Areas', book: 'Shankar IAS', chapters: 'Chapter 5-7', description: 'National parks, sanctuaries, biosphere' },
+                { id: 'env6', topic: 'Environmental Organisations', book: 'Shankar IAS', chapters: 'Chapter 8-9', description: 'UNEP, IUCN, WWF' },
+                { id: 'env7', topic: 'Environmental Laws', book: 'Shankar IAS', chapters: 'Chapter 10-12', description: 'Indian laws, acts' },
+                { id: 'env8', topic: 'Environmental Impact', book: 'Shankar IAS', chapters: 'Chapter 13', description: 'EIA, clearance' },
+                { id: 'env9', topic: 'Climate Conventions', book: 'Shankar IAS', chapters: 'Chapter 14', description: 'UNFCCC, Kyoto, Paris' },
+                { id: 'env10', topic: 'Ozone & Desertification', book: 'Shankar IAS', chapters: 'Chapter 15-16', description: 'Montreal protocol, UNCCD' },
+                { id: 'env11', topic: 'Waste Management', book: 'Shankar IAS + Current', chapters: 'Relevant chapters', description: 'Solid, hazardous, e-waste' },
+                { id: 'env12', topic: 'Renewable Energy', book: 'Shankar IAS + Current', chapters: 'Relevant chapters', description: 'Solar, wind, biomass' }
+            ],
+            ethics: [
+                { id: 'eth1', topic: 'Ethics & Human Interface', book: 'Lexicon', chapters: 'Chapter 1-2', description: 'Determinants, consequences' },
+                { id: 'eth2', topic: 'Human Values', book: 'Lexicon', chapters: 'Chapter 3', description: 'Role of family, society' },
+                { id: 'eth3', topic: 'Attitude', book: 'Lexicon', chapters: 'Chapter 4', description: 'Components, formation, change' },
+                { id: 'eth4', topic: 'Aptitude & Values', book: 'Lexicon', chapters: 'Chapter 5', description: 'Foundational values for civil services' },
+                { id: 'eth5', topic: 'Emotional Intelligence', book: 'Lexicon', chapters: 'Chapter 6', description: 'Concepts, dimensions' },
+                { id: 'eth6', topic: 'Contributions of Thinkers', book: 'Lexicon', chapters: 'Chapter 7', description: 'Indian & Western thinkers' },
+                { id: 'eth7', topic: 'Public Service Values', book: 'Lexicon', chapters: 'Chapter 8', description: 'Ethics in public administration' },
+                { id: 'eth8', topic: 'Information Sharing', book: 'Lexicon', chapters: 'Chapter 9', description: 'Right to information, transparency' },
+                { id: 'eth9', topic: 'Probity in Governance', book: 'Lexicon', chapters: 'Chapter 10', description: 'Concept, tools' },
+                { id: 'eth10', topic: 'Ethical Issues', book: 'Lexicon', chapters: 'Chapter 11', description: 'Dilemmas in public & private life' }
+            ],
+            pubad: [
+                { id: 'pa1', topic: 'Introduction', book: 'M. Laxmikanth', chapters: 'Chapter 1-2', description: 'Meaning, scope, significance' },
+                { id: 'pa2', topic: 'Scientific Management', book: 'M. Laxmikanth', chapters: 'Chapter 3', description: 'Taylor, principles' },
+                { id: 'pa3', topic: 'Administrative Management', book: 'M. Laxmikanth', chapters: 'Chapter 4', description: 'Fayol, principles' },
+                { id: 'pa4', topic: 'Bureaucracy', book: 'M. Laxmikanth', chapters: 'Chapter 5', description: 'Weber, features' },
+                { id: 'pa5', topic: 'Human Relations', book: 'M. Laxmikanth', chapters: 'Chapter 6', description: 'Mayo, Hawthorne experiments' },
+                { id: 'pa6', topic: 'Herbert Simon', book: 'Prasad & Prasad', chapters: 'Relevant chapters', description: 'Decision making, bounded rationality' },
+                { id: 'pa7', topic: 'Chester Barnard', book: 'Prasad & Prasad', chapters: 'Relevant chapters', description: 'Executive functions, acceptance theory' },
+                { id: 'pa8', topic: 'Systems Approach', book: 'Prasad & Prasad', chapters: 'Relevant chapters', description: 'Katz, Kahn' },
+                { id: 'pa9', topic: 'Contingency Approach', book: 'Prasad & Prasad', chapters: 'Relevant chapters', description: 'Lawrence, Lorsch' },
+                { id: 'pa10', topic: 'Administrative Behaviour', book: 'M. Laxmikanth', chapters: 'Chapter 7-9', description: 'Motivation, leadership, communication' },
+                { id: 'pa11', topic: 'Organisations', book: 'M. Laxmikanth', chapters: 'Chapter 10-12', description: 'Structure, systems, contingency' },
+                { id: 'pa12', topic: 'Accountability', book: 'M. Laxmikanth', chapters: 'Chapter 13-15', description: 'Legislative, executive, judicial control' },
+                { id: 'pa13', topic: 'Administrative Law', book: 'M. Laxmikanth', chapters: 'Chapter 16', description: 'Rule of law, natural justice' },
+                { id: 'pa14', topic: 'Comparative Admin', book: 'M. Laxmikanth', chapters: 'Chapter 17', description: 'Features of developed countries' },
+                { id: 'pa15', topic: 'Development Admin', book: 'M. Laxmikanth', chapters: 'Chapter 18', description: 'Concept, features' },
+                { id: 'pa16', topic: 'Public Policy', book: 'M. Laxmikanth', chapters: 'Chapter 19', description: 'Models, process' },
+                { id: 'pa17', topic: 'Evolution of Indian Admin', book: 'Arora & Goyal', chapters: 'Chapter 1-3', description: 'Mauryan to British' },
+                { id: 'pa18', topic: 'Constitutional Framework', book: 'Arora & Goyal', chapters: 'Chapter 4-6', description: 'Union, State, Local' },
+                { id: 'pa19', topic: 'Union Government', book: 'Arora & Goyal', chapters: 'Chapter 7-9', description: 'President, PM, Parliament' },
+                { id: 'pa20', topic: 'State Government', book: 'Arora & Goyal', chapters: 'Chapter 10-12', description: 'Governor, CM, Legislature' },
+                { id: 'pa21', topic: 'District Administration', book: 'Arora & Goyal', chapters: 'Chapter 13', description: 'Collector, DM' },
+                { id: 'pa22', topic: 'Local Government', book: 'Arora & Goyal', chapters: 'Chapter 14', description: 'Panchayati Raj, Urban' },
+                { id: 'pa23', topic: 'Civil Services', book: 'Arora & Goyal', chapters: 'Chapter 15', description: 'UPSC, recruitment, training' },
+                { id: 'pa24', topic: 'Administrative Reforms', book: 'ARC Reports', chapters: 'All 15 reports', description: 'Key recommendations' },
+                { id: 'pa25', topic: 'Public Policy in India', book: 'Arora & Goyal + Current', chapters: 'Chapter 16', description: 'Implementation, evaluation' },
+                { id: 'pa26', topic: 'Social Welfare', book: 'Arora & Goyal + Current', chapters: 'Chapter 17', description: 'Welfare schemes' }
+            ]
+        };
+
+        // Prelims PYQ Data (Sample - 2024)
+        const prelimsPYQ = {
+            history: {
+                2024: [
+                    { q: 'The Indus Valley Civilization was primarily located in which present-day region?', options: ['Gangetic Plain', 'Indus River Basin', 'Deccan Plateau', 'Coastal Region'], answer: 1 },
+                    { q: 'Who among the following is associated with the formulation of the Drain Theory of Indian poverty?', options: ['Dadabhai Naoroji', 'Gopal Krishna Gokhale', 'Bal Gangadhar Tilak', 'Lala Lajpat Rai'], answer: 0 },
+                    { q: 'The Battle of Plassey was fought in which year?', options: ['1757', '1764', '1857', '1947'], answer: 0 },
+                    { q: 'Who was the first Governor General of independent India?', options: ['Lord Mountbatten', 'C. Rajagopalachari', 'Dr. Rajendra Prasad', 'Jawaharlal Nehru'], answer: 0 },
+                    { q: 'The Quit India Movement was launched in which year?', options: ['1940', '1942', '1944', '1946'], answer: 1 }
+                ],
+                2023: [
+                    { q: 'Who among the following founded the Servants of India Society?', options: ['Gopal Krishna Gokhale', 'Bal Gangadhar Tilak', 'Dadabhai Naoroji', 'Lala Lajpat Rai'], answer: 0 },
+                    { q: 'The Mauryan dynasty was founded by:', options: ['Ashoka', 'Chandragupta Maurya', 'Bindusara', 'Brihadratha'], answer: 1 },
+                    { q: 'The first session of Indian National Congress was presided by:', options: ['A.O. Hume', 'Dadabhai Naoroji', 'W.C. Bonnerjee', 'Badruddin Tyabji'], answer: 2 },
+                    { q: 'The Rowlatt Act was passed in which year?', options: ['1917', '1919', '1921', '1923'], answer: 1 },
+                    { q: 'Who gave the slogan "Do or Die"?', options: ['Subhas Chandra Bose', 'Mahatma Gandhi', 'Jawaharlal Nehru', 'Sardar Patel'], answer: 1 }
+                ]
+            },
+            geography: {
+                2024: [
+                    { q: 'Which of the following is NOT a type of rainfall?', options: ['Convectional', 'Orographic', 'Cyclonic', 'Radiation'], answer: 3 },
+                    { q: 'The Western Ghats are also known as:', options: ['Sahyadri', 'Nilgiri', 'Vindhya', 'Satpura'], answer: 0 },
+                    { q: 'Which river is known as the "Sorrow of Bengal"?', options: ['Ganga', 'Brahmaputra', 'Damodar', 'Mahanadi'], answer: 2 },
+                    { q: 'The Tropic of Cancer does NOT pass through which Indian state?', options: ['Rajasthan', 'Gujarat', 'Odisha', 'West Bengal'], answer: 2 },
+                    { q: 'Which soil type is most suitable for cotton cultivation?', options: ['Alluvial', 'Black', 'Red', 'Laterite'], answer: 1 }
+                ]
+            },
+            polity: {
+                2024: [
+                    { q: 'The Preamble of Indian Constitution was amended by which Constitutional Amendment?', options: ['42nd', '44th', '73rd', '86th'], answer: 0 },
+                    { q: 'Which Article of the Constitution deals with the Right to Constitutional Remedies?', options: ['Article 30', 'Article 32', 'Article 35', 'Article 370'], answer: 1 },
+                    { q: 'The Prime Minister of India holds office during the pleasure of:', options: ['President', 'Parliament', 'Lok Sabha', 'People'], answer: 0 },
+                    { q: 'Which writ is issued by the court to direct a public official to perform his official duty?', options: ['Habeas Corpus', 'Mandamus', 'Certiorari', 'Quo Warranto'], answer: 1 },
+                    { q: 'The Anti-Defection Law was added by which Amendment?', options: ['50th', '52nd', '54th', '56th'], answer: 1 }
+                ]
+            },
+            economy: {
+                2024: [
+                    { q: 'GDP at factor cost is also known as:', options: ['GDP at market prices', 'GDP at basic prices', 'GDP at producer prices', 'None of the above'], answer: 2 },
+                    { q: 'Which index is used to measure inflation in India?', options: ['WPI', 'CPI', 'Both WPI and CPI', 'None'], answer: 2 },
+                    { q: 'The term "Twin Deficit" refers to:', options: ['Fiscal deficit and Revenue deficit', 'Fiscal deficit and Current Account deficit', 'Revenue deficit and Trade deficit', 'None'], answer: 1 },
+                    { q: 'GST Council is a:', options: ['Constitutional body', 'Statutory body', 'Executive body', 'Advisory body'], answer: 0 },
+                    { q: 'NABARD was established in:', options: ['1980', '1982', '1985', '1990'], answer: 1 }
+                ]
+            },
+            environment: {
+                2024: [
+                    { q: 'Which of the following is a greenhouse gas?', options: ['Oxygen', 'Nitrogen', 'Carbon Dioxide', 'Argon'], answer: 2 },
+                    { q: 'The Montreal Protocol deals with:', options: ['Climate Change', 'Ozone Layer Protection', 'Biodiversity', 'Desertification'], answer: 1 },
+                    { q: 'Which of the following is NOT a biodiversity hotspot in India?', options: ['Western Ghats', 'Eastern Himalayas', 'Sundaland', 'Indo-Burma'], answer: 2 },
+                    { q: 'The term "Carbon Footprint" refers to:', options: ['Total carbon emissions', 'Total greenhouse gas emissions', 'Carbon stored in forests', 'None'], answer: 1 },
+                    { q: 'Which convention deals with climate change?', options: ['CBD', 'UNFCCC', 'CITES', 'Ramsar'], answer: 1 }
+                ]
+            },
+            science: {
+                2024: [
+                    { q: 'Which vitamin is synthesized by human skin when exposed to sunlight?', options: ['Vitamin A', 'Vitamin B', 'Vitamin C', 'Vitamin D'], answer: 3 },
+                    { q: 'DNA replication is:', options: ['Conservative', 'Semi-conservative', 'Dispersive', 'None'], answer: 1 },
+                    { q: 'Which planet is known as the "Red Planet"?', options: ['Venus', 'Mars', 'Jupiter', 'Saturn'], answer: 1 },
+                    { q: 'The unit of electrical resistance is:', options: ['Volt', 'Ampere', 'Ohm', 'Watt'], answer: 2 },
+                    { q: 'Which gas is most abundant in Earth\'s atmosphere?', options: ['Oxygen', 'Carbon Dioxide', 'Nitrogen', 'Argon'], answer: 2 }
+                ]
+            },
+            csat: {
+                2024: [
+                    { q: 'If 15% of a number is 45, what is the number?', options: ['300', '450', '150', '600'], answer: 0 },
+                    { q: 'A train travels 360 km in 4 hours. What is its speed?', options: ['80 km/h', '90 km/h', '100 km/h', '120 km/h'], answer: 1 },
+                    { q: 'Which number comes next: 2, 6, 12, 20, 30, ?', options: ['40', '42', '44', '46'], answer: 1 },
+                    { q: 'If A is the brother of B, and B is the sister of C, how is A related to C?', options: ['Brother', 'Sister', 'Cannot determine', 'None'], answer: 0 },
+                    { q: 'The average of 5 numbers is 20. If one number is excluded, the average becomes 18. What is the excluded number?', options: ['26', '28', '30', '32'], answer: 1 }
+                ]
+            }
+        };
+
+        // Mains PYQ Data (Sample - 2024)
+        const mainsPYQ = {
+            gs1: {
+                2024: [
+                    { q: 'Discuss the contributions of the Gupta period to Indian culture and civilization. How did it influence subsequent periods?', answer: 'The Gupta period (320-550 CE) is often called the "Golden Age" of ancient India. Key contributions include:\n\n1. **Art & Architecture**: Development of Gupta style of temple architecture, Ajanta and Ellora caves, sculpture\n2. **Literature**: Kalidasa\'s works (Shakuntala, Meghaduta), Sanskrit grammar by Panini\n3. **Science**: Aryabhata\'s work in astronomy and mathematics, concept of zero\n4. **Religion**: Promotion of Hinduism, tolerance towards Buddhism and Jainism\n5. **Trade**: Flourishing trade with Rome, China, Southeast Asia\n\nThe Gupta period influenced subsequent periods through:\n- Standardization of Sanskrit as court language\n- Temple architecture that became template for later dynasties\n- Scientific and mathematical knowledge that spread globally\n- Cultural synthesis that became foundation of Indian civilization' },
+                    { q: 'Explain the significance of the Bhakti and Sufi movements in medieval India. How did they challenge orthodox religious practices?', answer: 'The Bhakti and Sufi movements (12th-17th century) were transformative religious movements:\n\n**Bhakti Movement:**\n- Emphasis on personal devotion to God\n- Rejection of caste hierarchy and ritualism\n- Saints: Kabir, Guru Nanak, Mirabai, Chaitanya\n- Use of vernacular languages\n\n**Sufi Movement:**\n- Mystical branch of Islam\n- Emphasis on love and devotion to God\n- Sufi orders: Chishti, Suhrawardi, Qadiri\n- Syncretic culture, music (Qawwali)\n\n**Challenges to Orthodoxy:**\n1. Questioned caste-based discrimination\n2. Rejected expensive rituals and intermediaries\n3. Promoted direct connection with divine\n4. Used local languages instead of Sanskrit/Arabic\n5. Promoted social equality and tolerance\n\nThese movements laid foundation for composite culture and influenced social reform movements of 19th century.' }
+                ]
+            },
+            gs2: {
+                2024: [
+                    { q: 'Discuss the role of the President of India in the parliamentary system. How does the position differ from that of a ceremonial head?', answer: 'The President of India is the head of state and first citizen of India:\n\n**Constitutional Role:**\n1. Executive power vested in President (Article 53)\n2. Appoints PM, Council of Ministers, Governors\n3. Summon, prorogue, dissolve Parliament\n4. Gives assent to bills\n5. Promulgates ordinances\n6. Grants pardons, reprieves\n\n**Real vs Ceremonial:**\n- **Real Powers**: Appointment of PM, dissolution of Lok Sabha (on advice), emergency proclamation, veto power\n- **Ceremonial**: Most powers exercised on aid and advice of Council of Ministers\n- **Discretionary**: Appointment of PM when no clear majority, seeking information from ministers, returning bills for reconsideration\n\n**Key Differences from Pure Ceremonial:**\n- Can return bills (suspensive veto)\n- Can seek clarification from ministers\n- Plays crucial role during hung Parliament\n- Emergency powers with real impact\n\nThe President is "constitutional head" not "ceremonial head" - has real powers that can be exercised in specific situations.' }
+                ]
+            },
+            gs3: {
+                2024: [
+                    { q: 'Analyze the impact of GST on Indian economy. What are the major challenges in its implementation?', answer: 'GST (Goods and Services Tax) implemented on July 1, 2017:\n\n**Positive Impacts:**\n1. **One Nation One Tax**: Removed cascading effect of taxes\n2. **Increased Tax Base**: From 70 lakh to 1.4 crore taxpayers\n3. **Simplified Compliance**: Single return filing system\n4. **Boost to Manufacturing**: Reduced logistics costs\n5. **Revenue Growth**: Central GST revenue increased\n\n**Challenges:**\n1. **Technical Issues**: GST Network glitches, compliance burden\n2. **Multiple Rates**: Complex rate structure (5%, 12%, 18%, 28%)\n3. **Small Business Impact**: Compliance costs for MSMEs\n4. **Federal Tensions**: Disputes between Centre and States\n5. **Inverted Duty Structure**: Higher tax on inputs than outputs\n6. **Revenue Loss for States**: Compensation mechanism issues\n\n**Way Forward:**\n- Simplify rate structure\n- Strengthen GSTN infrastructure\n- Address inverted duty structure\n- Improve compensation mechanism\n- Enhance taxpayer services' }
+                ]
+            },
+            gs4: {
+                2024: [
+                    { q: 'What do you understand by "emotional intelligence"? How does it help in public administration? Give examples.', answer: '**Emotional Intelligence (EI)** is the ability to recognize, understand, and manage one\'s own emotions and those of others. It comprises:\n\n1. **Self-awareness**: Understanding own emotions\n2. **Self-regulation**: Controlling emotional responses\n3. **Motivation**: Being driven to achieve goals\n4. **Empathy**: Understanding others\' emotions\n5. **Social skills**: Managing relationships effectively\n\n**Role in Public Administration:**\n\n1. **Better Decision Making**: EI helps administrators consider human impact of decisions\n2. **Conflict Resolution**: Understanding emotions helps mediate disputes\n3. **Team Management**: EI helps build cohesive teams\n4. **Public Service**: Empathy improves citizen satisfaction\n5. **Crisis Management**: Emotional stability crucial during emergencies\n\n**Examples:**\n- A DM using empathy during disaster relief to understand victims\' needs\n- A police officer using self-regulation to handle provocative situations\n- A bureaucrat using social skills to coordinate between departments\n\nEI is essential for ethical, effective, and people-centric public administration.' }
+                ]
+            },
+            essay: {
+                2024: [
+                    { q: 'Write an essay on: "Technology is the silent driver of social change"', answer: '**Introduction**\nTechnology has been the primary driver of social transformation throughout human history. From the invention of wheel to artificial intelligence, technological innovations have fundamentally altered how societies function, interact, and evolve.\n\n**Body Paragraphs**\n\n**1. Communication Revolution**\n- Social media and instant messaging have transformed interpersonal relationships\n- Information democratization through internet\n- Creation of global digital communities\n- Challenges: Digital divide, misinformation, privacy concerns\n\n**2. Economic Transformation**\n- Automation changing employment patterns\n- Gig economy and remote work\n- Digital payments and financial inclusion\n- Challenges: Job displacement, wealth inequality\n\n**3. Social Values and Norms**\n- Changing family structures due to technology\n- Education through online platforms\n- Healthcare innovations improving quality of life\n- Ethical dilemmas: AI, genetic engineering\n\n**4. Governance and Democracy**\n- E-governance improving service delivery\n- Social media as political tool\n- Surveillance and privacy concerns\n- Digital literacy for democratic participation\n\n**Conclusion**\nTechnology is indeed the silent driver of social change. While it brings unprecedented opportunities for progress, it also presents new challenges that societies must navigate. The key lies in ensuring that technological advancement serves human welfare, promotes equality, and strengthens social bonds rather than fragmenting them. As we embrace technological progress, we must also cultivate the wisdom to use it ethically and inclusively.' }
+                ]
+            },
+            pubad1: {
+                2024: [
+                    { q: 'Critically examine the Scientific Management Theory of Frederick Taylor. How relevant is it in modern public administration?', answer: '**Frederick Taylor\'s Scientific Management Theory (1911)**\n\n**Key Principles:**\n1. Science, not rule of thumb\n2. Harmony, not discord\n3. Cooperation, not individualism\n4. Maximum output, not restricted output\n5. Development of workers to their greatest efficiency\n\n**Techniques:**\n- Time and motion studies\n- Functional foremanship\n- Standardization of tools and methods\n- Differential piece-rate system\n- Separation of planning and execution\n\n**Critical Examination:**\n\n**Strengths:**\n- Increased efficiency and productivity\n- Scientific approach to management\n- Systematic training of workers\n- Basis for modern industrial engineering\n\n**Weaknesses:**\n- Mechanistic view of workers\n- Ignored psychological and social aspects\n- Overemphasis on monetary incentives\n- Created worker alienation\n\n**Relevance in Modern Public Administration:**\n\n**Still Relevant:**\n- Performance measurement and benchmarking\n- Standard operating procedures\n- Training and skill development\n- Efficiency measurement\n\n**Modified Applications:**\n- Human relations approach integrated\n- Participative management\n- Quality circles\n- Total Quality Management\n\n**Conclusion:**\nWhile Taylor\'s pure scientific management is outdated, its emphasis on efficiency, standardization, and systematic approach continues to influence modern public administration, albeit with greater human sensitivity and participatory elements.' }
+                ]
+            },
+            pubad2: {
+                2024: [
+                    { q: 'Discuss the role of District Collector in Indian administration. How has this role evolved over time?', answer: '**District Collector: The Kingpin of District Administration**\n\n**Historical Evolution:**\n\n**British Period (1772-1947):**\n- Created by Warren Hastings as Revenue Collector\n- Expanded to include judicial and magisterial powers\n- Became "Ma-Baap" of district - all-powerful\n- Focused on revenue collection and maintaining law and order\n\n**Post-Independence (1947-1990s):**\n- Continued as chief executive of district\n- Added development functions\n- Coordination role for various departments\n- Disaster management responsibilities\n\n**Post-Liberalization (1990s-Present):**\n- Reduced magisterial powers (Police reforms)\n- Increased development coordination\n- Focus on implementation of welfare schemes\n- E-governance and service delivery\n- Crisis management\n\n**Current Roles:**\n\n1. **Revenue Administration**: Land records, collection\n2. **Development Coordination**: Implementing schemes\n3. **Crisis Management**: Natural disasters, emergencies\n4. **Regulatory Functions**: Licenses, certificates\n5. **Law and Order**: Limited magisterial powers\n6. **Election Management**: Conducting elections\n7. **Public Grievance Redressal**: Listening to citizens\n\n**Challenges:**\n- Overburdened with multiple responsibilities\n- Reduced authority but increased accountability\n- Political interference\n- Need for specialization\n\n**Way Forward:**\n- Delegation of routine functions\n- Focus on coordination and monitoring\n- Strengthening local self-government\n- Using technology for efficiency\n\nThe Collector remains crucial but needs to evolve from "doer" to "facilitator" and "coordinator" in the 21st century.' }
+                ]
+            }
+        };
+
+        // Initialize state
+        let currentTopicIndex = parseInt(localStorage.getItem('currentTopicIndex')) || 0;
+        let completedTopics = JSON.parse(localStorage.getItem('completedTopics')) || [];
+        let totalHours = parseInt(localStorage.getItem('totalHours')) || 0;
+        let currentSubject = localStorage.getItem('currentSubject') || 'history';
+
+        // Flatten all topics into a single array
+        let allTopics = [];
+        Object.keys(studyPlan).forEach(subject => {
+            studyPlan[subject].forEach(topic => {
+                allTopics.push({ ...topic, subject });
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            loadCurrentTopic();
+            loadSubjectProgress();
+            showResource('history');
+        });
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('total-topics').textContent = completedTopics.length;
+            document.getElementById('total-hours').textContent = totalHours;
+            document.getElementById('current-subject').textContent = currentSubject;
+            
+            const progress = Math.round((completedTopics.length / allTopics.length) * 100);
+            document.getElementById('overall-progress').textContent = progress + '%';
+            document.getElementById('main-progress').style.width = progress + '%';
+            document.getElementById('main-progress').textContent = progress + '%';
+        }
+
+        // Load current topic
+        function loadCurrentTopic() {
+            if (currentTopicIndex < allTopics.length) {
+                const topic = allTopics[currentTopicIndex];
+                document.getElementById('topic-title').textContent = `${topic.subject}: ${topic.topic}`;
+                document.getElementById('topic-description').innerHTML = `
+                    <div class="book-reference">
+                        <strong>📖 Book:</strong> ${topic.book}<br>
+                        <strong>📑 Chapters:</strong> ${topic.chapters}<br>
+                        <strong>📝 Description:</strong> ${topic.description}
+                    </div>
+                `;
+            } else {
+                document.getElementById('topic-title').textContent = '🎉 Congratulations! You have completed all topics!';
+                document.getElementById('topic-description').innerHTML = '<p>You have successfully completed your entire UPSC study plan. Now focus on revision and mock tests.</p>';
+            }
+        }
+
+        // Mark topic as complete
+        function markTopicComplete() {
+            if (currentTopicIndex < allTopics.length) {
+                const topic = allTopics[currentTopicIndex];
+                completedTopics.push(topic.id);
+                localStorage.setItem('completedTopics', JSON.stringify(completedTopics));
+                
+                totalHours += 2;
+                localStorage.setItem('totalHours', totalHours);
+                
+                currentTopicIndex++;
+                localStorage.setItem('currentTopicIndex', currentTopicIndex);
+                
+                if (currentTopicIndex < allTopics.length) {
+                    currentSubject = allTopics[currentTopicIndex].subject;
+                    localStorage.setItem('currentSubject', currentSubject);
+                }
+                
+                updateStats();
+                loadCurrentTopic();
+                loadSubjectProgress();
+            }
+        }
+
+        // Skip topic
+        function skipTopic() {
+            if (currentTopicIndex < allTopics.length - 1) {
+                currentTopicIndex++;
+                localStorage.setItem('currentTopicIndex', currentTopicIndex);
+                currentSubject = allTopics[currentTopicIndex].subject;
+                localStorage.setItem('currentSubject', currentSubject);
+                loadCurrentTopic();
+                loadSubjectProgress();
+            }
+        }
+
+        // Show all topics
+        function showAllTopics() {
+            const container = document.getElementById('all-topics-container');
+            container.style.display = container.style.display === 'none' ? 'block' : 'none';
+            if (container.style.display === 'block') {
+                showSubjectTopics('history');
+            }
+        }
+
+        // Show topics by subject
+        function showSubjectTopics(subject) {
+            const container = document.getElementById('topics-list');
+            container.innerHTML = '';
+            
+            document.querySelectorAll('#all-topics-container .subject-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            studyPlan[subject].forEach(topic => {
+                const div = document.createElement('div');
+                div.className = 'topic-item' + (completedTopics.includes(topic.id) ? ' completed' : '');
+                div.innerHTML = `
+                    <strong>${topic.topic}</strong><br>
+                    <small>${topic.book} - ${topic.chapters}</small>
+                `;
+                div.onclick = () => jumpToTopic(topic.id);
+                container.appendChild(div);
+            });
+        }
+
+        // Jump to specific topic
+        function jumpToTopic(topicId) {
+            const index = allTopics.findIndex(t => t.id === topicId);
+            if (index !== -1) {
+                currentTopicIndex = index;
+                localStorage.setItem('currentTopicIndex', currentTopicIndex);
+                currentSubject = allTopics[index].subject;
+                localStorage.setItem('currentSubject', currentSubject);
+                loadCurrentTopic();
+                document.getElementById('all-topics-container').style.display = 'none';
+            }
+        }
+
+        // Load subject progress
+        function loadSubjectProgress() {
+            const container = document.getElementById('subject-progress');
+            container.innerHTML = '';
+            
+            Object.keys(studyPlan).forEach(subject => {
+                const total = studyPlan[subject].length;
+                const completed = studyPlan[subject].filter(t => completedTopics.includes(t.id)).length;
+                const progress = Math.round((completed / total) * 100);
+                
+                const div = document.createElement('div');
+                div.style.margin = '15px 0';
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <strong>${subject.charAt(0).toUpperCase() + subject.slice(1)}</strong>
+                        <span>${completed}/${total} (${progress}%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%">${progress}%</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Show resource by subject
+        function showResource(subject) {
+            const container = document.getElementById('resources-container');
+            container.innerHTML = '';
+            
+            document.querySelectorAll('#resources .subject-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const resources = {
+                history: `
+                    <div class="resource-card">
+                        <h4>🏛️ History Resources</h4>
+                        <ul>
+                            <li><strong>Ancient India:</strong> NCERT Class 11 (Old) - R.S. Sharma</li>
+                            <li><strong>Medieval India:</strong> NCERT Class 11 (Old) - Satish Chandra</li>
+                            <li><strong>Modern India:</strong> NCERT Class 12 - Bipan Chandra</li>
+                            <li><strong>Art & Culture:</strong> Nitin Singhania</li>
+                            <li><strong>World History:</strong> NCERT Class 10 + Arjun Dev</li>
+                        </ul>
+                    </div>
+                `,
+                geography: `
+                    <div class="resource-card">
+                        <h4>🌍 Geography Resources</h4>
+                        <ul>
+                            <li><strong>Physical Geography:</strong> NCERT Class 11 - G.C. Leong</li>
+                            <li><strong>Human Geography:</strong> NCERT Class 12</li>
+                            <li><strong>Indian Geography:</strong> NCERT Class 11 & 12</li>
+                            <li><strong>Atlas:</strong> Oxford Student Atlas</li>
+                        </ul>
+                    </div>
+                `,
+                polity: `
+                    <div class="resource-card">
+                        <h4>🏛️ Polity Resources</h4>
+                        <ul>
+                            <li><strong>Indian Polity:</strong> M. Laxmikanth (Complete book)</li>
+                            <li><strong>Constitution:</strong> D.D. Basu</li>
+                            <li><strong>Parliament:</strong> Subhash Kashyap</li>
+                            <li><strong>Current:</strong> PRS India, Loksabha websites</li>
+                        </ul>
+                    </div>
+                `,
+                economy: `
+                    <div class="resource-card">
+                        <h4>💰 Economy Resources</h4>
+                        <ul>
+                            <li><strong>Basic Economics:</strong> NCERT Class 11 & 12</li>
+                            <li><strong>Indian Economy:</strong> Ramesh Singh</li>
+                            <li><strong>Current:</strong> Economic Survey, Union Budget</li>
+                            <li><strong>Reports:</strong> RBI, NITI Aayog reports</li>
+                        </ul>
+                    </div>
+                `,
+                environment: `
+                    <div class="resource-card">
+                        <h4>🌱 Environment Resources</h4>
+                        <ul>
+                            <li><strong>Basics:</strong> NCERT Class 11 & 12 Biology</li>
+                            <li><strong>Environment:</strong> Shankar IAS Book</li>
+                            <li><strong>Current:</strong> Environment Ministry, IPCC reports</li>
+                        </ul>
+                    </div>
+                `,
+                ethics: `
+                    <div class="resource-card">
+                        <h4>⚖️ Ethics Resources</h4>
+                        <ul>
+                            <li><strong>Ethics:</strong> Lexicon for Ethics</li>
+                            <li><strong>Thinkers:</strong> Subba Rao's Ethics</li>
+                            <li><strong>Case Studies:</strong> GS Score Ethics Workbook</li>
+                            <li><strong>NCERT:</strong> Psychology Class 11</li>
+                        </ul>
+                    </div>
+                `,
+                pubad: `
+                    <div class="resource-card">
+                        <h4>📖 Public Administration Resources</h4>
+                        <ul>
+                            <li><strong>Core:</strong> M. Laxmikanth (Complete)</li>
+                            <li><strong>Thinkers:</strong> Prasad & Prasad</li>
+                            <li><strong>Indian Admin:</strong> Arora & Goyal</li>
+                            <li><strong>ARC Reports:</strong> All 15 reports</li>
+                            <li><strong>Current:</strong> PIB, Ministry websites</li>
+                        </ul>
+                    </div>
+                `
+            };
+            
+            container.innerHTML = resources[subject];
+        }
+
+        // Prelims PYQ Functions
+        function showPrelimsSubject(subject) {
+            document.querySelectorAll('#prelims-pyq .subject-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            loadPrelimsQuestions();
+        }
+
+        function loadPrelimsQuestions() {
+            const year = document.getElementById('prelims-year').value;
+            const subject = document.querySelector('#prelims-pyq .subject-tab.active').textContent.toLowerCase().replace(' ', '');
+            const container = document.getElementById('prelims-questions-container');
+            
+            if (!year) {
+                container.innerHTML = '<p>Please select a year to view questions.</p>';
+                return;
+            }
+            
+            const questions = prelimsPYQ[subject]?.[year];
+            
+            if (!questions) {
+                container.innerHTML = '<p>No questions available for this year and subject combination.</p>';
+                return;
+            }
+            
+            container.innerHTML = questions.map((q, i) => `
+                <div class="question-card">
+                    <h4>Q${i + 1}. ${q.q}</h4>
+                    <div style="margin: 10px 0;">
+                        ${q.options.map((opt, j) => `
+                            <div style="padding: 8px; margin: 5px 0; background: ${j === q.answer ? '#e8f5e9' : '#f5f5f5'}; border-radius: 5px;">
+                                ${String.fromCharCode(65 + j)}. ${opt} ${j === q.answer ? '✓' : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="answer-box">
+                        <strong>Correct Answer:</strong> ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Mains PYQ Functions
+        function showMainsPaper(paper) {
+            document.querySelectorAll('#mains-pyq .subject-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            loadMainsQuestions();
+        }
+
+        function loadMainsQuestions() {
+            const year = document.getElementById('mains-year').value;
+            const paper = document.querySelector('#mains-pyq .subject-tab.active').textContent.toLowerCase().replace(' ', '');
+            const container = document.getElementById('mains-questions-container');
+            
+            if (!year) {
+                container.innerHTML = '<p>Please select a year to view questions.</p>';
+                return;
+            }
+            
+            const questions = mainsPYQ[paper]?.[year];
+            
+            if (!questions) {
+                container.innerHTML = '<p>No questions available for this year and paper combination.</p>';
+                return;
+            }
+            
+            container.innerHTML = questions.map((q, i) => `
+                <div class="question-card">
+                    <h4>Q${i + 1}. ${q.q}</h4>
+                    <div class="answer-box">
+                        <strong>Model Answer:</strong><br>
+                        ${q.answer.replace(/\n/g, '<br>')}
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

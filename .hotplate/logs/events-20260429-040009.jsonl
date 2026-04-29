@@ -1,0 +1,16 @@
+{"ts":"2026-04-29T04:00:09.012Z","session":"20260429-040009","kind":"server_start","data":{"port":5500,"host":"0.0.0.0","root":"/Users/mohanmadhan/UPSC","https":false,"live_reload":true}}
+{"ts":"2026-04-29T04:00:09.155Z","session":"20260429-040009","kind":"http_request","data":{"method":"GET","path":"/","status":200,"duration_ms":0}}
+{"ts":"2026-04-29T04:00:09.247Z","session":"20260429-040009","kind":"ws_connect","data":{"client_id":"c0","url":"http://localhost:5503/","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36","viewport":[1470,839]}}
+{"ts":"2026-04-29T04:00:09.249Z","session":"20260429-040009","kind":"http_request","data":{"method":"GET","path":"/favicon.ico","status":404,"duration_ms":0}}
+{"ts":"2026-04-29T04:01:20.157Z","session":"20260429-040009","kind":"file_change","data":{"path":"upsc-planner.html","ext":"html","change":"modify"}}
+{"ts":"2026-04-29T04:01:20.158Z","session":"20260429-040009","kind":"reload_trigger","data":{"path":"upsc-planner.html","reload_type":"full"}}
+{"ts":"2026-04-29T04:01:20.180Z","session":"20260429-040009","kind":"http_request","data":{"method":"GET","path":"/","status":200,"duration_ms":0}}
+{"ts":"2026-04-29T04:01:20.185Z","session":"20260429-040009","kind":"ws_disconnect","data":{"client_id":"c0"}}
+{"ts":"2026-04-29T04:01:20.200Z","session":"20260429-040009","kind":"ws_connect","data":{"client_id":"c1","url":"http://localhost:5503/","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36","viewport":[1470,839]}}
+{"ts":"2026-04-29T04:01:29.426Z","session":"20260429-040009","kind":"http_request","data":{"method":"GET","path":"/","status":200,"duration_ms":0}}
+{"ts":"2026-04-29T04:01:29.430Z","session":"20260429-040009","kind":"ws_disconnect","data":{"client_id":"c1"}}
+{"ts":"2026-04-29T04:01:29.443Z","session":"20260429-040009","kind":"ws_connect","data":{"client_id":"c2","url":"http://localhost:5503/","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36","viewport":[1470,839]}}
+{"ts":"2026-04-29T04:01:30.358Z","session":"20260429-040009","kind":"http_request","data":{"method":"GET","path":"/","status":200,"duration_ms":0}}
+{"ts":"2026-04-29T04:01:30.362Z","session":"20260429-040009","kind":"ws_disconnect","data":{"client_id":"c2"}}
+{"ts":"2026-04-29T04:01:30.375Z","session":"20260429-040009","kind":"ws_connect","data":{"client_id":"c3","url":"http://localhost:5503/","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36","viewport":[1470,839]}}
+{"ts":"2026-04-29T04:01:32.915Z","session":"20260429-040009","kind":"ws_disconnect","data":{"client_id":"c3"}}
